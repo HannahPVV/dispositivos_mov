@@ -14,8 +14,8 @@
 
     <item
         android:id="@+id/explore_menu"
-        android:title="Profile"
-        android:icon="@drawable/ic_user"
+        android:title="Explore"
+        android:icon="@drawable/ic_explore"
         />
 
 
