@@ -1,4 +1,4 @@
-package com.crepalatchi.mx.Networking
+package hannah.valencia.clima.Networking
 
 import android.content.Context
 import android.util.Log
@@ -12,16 +12,12 @@ import com.android.volley.ServerError
 import com.android.volley.TimeoutError
 import com.android.volley.toolbox.JsonObjectRequest
 import com.android.volley.toolbox.Volley
-import com.crepalatchi.mx.Networking.Models.TargetType
+import hannah.valencia.clima.Networking.Models.TargetType
 import hannah.valencia.clima.sharedPreference.SharedPreferenceConstants
 import hannah.valencia.clima.sharedPreference.SharedPreferenceManager
 
-
-
 /**
  * Clase para las peticiones
- * @property context: Contexto de la aplicación
- * @property sharedPreference: SharedPreferenceManager para almacenar un JWT
  */
 class RequestManager(var context: Context) {
     private val TAG = this::class.java.simpleName
@@ -29,8 +25,6 @@ class RequestManager(var context: Context) {
 
     /**
      * Función para las peticiones
-     * @param target: Modelo de la petición
-     * @param authorized: Si la petición necesita un JWT
      */
     fun request(target: TargetType, authorized: Boolean, requestListener: RequestListener) {
         try {
@@ -66,7 +60,7 @@ class RequestManager(var context: Context) {
                     val headers = HashMap<String, String>()
                     if (authorized) {
                         headers["Authorization"] = sharedPreference.getString(
-                            SharedPreferenceConstants.JWT_KEY)
+                            SharedPreferenceConstants.JWT_KEY) ?: ""
                     }
                     Log.i(TAG, "HEADERS: $headers")
                     return headers

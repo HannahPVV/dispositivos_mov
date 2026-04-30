@@ -1,4 +1,4 @@
-package com.crepalatchi.mx.Networking
+package hannah.valencia.clima.Networking
 
 /**
  * Interface para las peticiones

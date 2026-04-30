@@ -1,15 +1,9 @@
-package com.crepalatchi.mx.Networking.Models
+package hannah.valencia.clima.Networking.Models
 
 import com.android.volley.Request.Method
 
 /**
  * Method de petición
- * @property GET: Petición GET
- * @property HEAD: Petición HEAD
- * @property POST: Petición POST
- * @property PUT: Petición PUT
- * @property PATCH: Petición PATCH
- * @property DELETE: Petición DELETE
  */
 enum class HTTPMethod(val rawValue: Int) {
     GET(Method.GET),
@@ -19,4 +13,3 @@ enum class HTTPMethod(val rawValue: Int) {
     PATCH(Method.PATCH),
     DELETE(Method.DELETE)
 }
-

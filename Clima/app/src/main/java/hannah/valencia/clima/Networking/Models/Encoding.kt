@@ -1,4 +1,4 @@
-package com.crepalatchi.mx.Networking.Models
+package hannah.valencia.clima.Networking.Models
 
 /**
  * Encode de parámetros
