@@ -10,6 +10,8 @@
         android:id="@+id/header"
         android:orientation="horizontal"
         android:background="@android:color/white"
+        android:elevation="10dp"
+        android:outlineProvider="bounds"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
         android:paddingBottom="16dp"
@@ -36,8 +38,12 @@
             android:layout_height="40dp"
             android:src="@drawable/ic_add"
             android:background="?attr/selectableItemBackgroundBorderless"
+            android:elevation="20dp"
+            android:clickable="true"
+            android:focusable="true"
             app:tint="@color/orange"
             android:contentDescription="Agregar ubicación"/>
+
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -51,6 +57,6 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="0dp"/>
 </androidx.constraintlayout.widget.ConstraintLayout>
