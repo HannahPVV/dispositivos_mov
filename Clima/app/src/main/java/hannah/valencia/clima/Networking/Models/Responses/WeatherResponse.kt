@@ -9,22 +9,18 @@ data class WeatherResponse(
     val clouds: Clouds,
     val weather: List<Weather>
 )
-
 data class Main(
     val temp: Double,
     @SerializedName("feels_like") val feelsLike: Double,
     val humidity: Int,
     val pressure: Int
 )
-
 data class Wind(
     val speed: Double
 )
-
 data class Clouds(
     val all: Int
 )
-
 data class Weather(
     val main: String,
     val description: String,

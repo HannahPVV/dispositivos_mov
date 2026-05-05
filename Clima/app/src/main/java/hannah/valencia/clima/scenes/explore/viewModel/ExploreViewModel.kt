@@ -30,7 +30,7 @@ class ExploreViewModel(context: Context) : ViewModel() {
     }
 
     fun addLocation(city: String) {
-        // Usamos el TargetType que definiste para buscar por ciudad
+        // Usamos el TargetType para buscar por ciudad
         // Nota: Asegúrate que TargetType tenga el caso GetWeatherByCity como vimos antes
         val target = AnahuacAPI(
             url = "${APIConstants.MAIN_SERVER}${APIConstants.EndPoints.GET_WEATHER}?q=$city&appid=${APIConstants.API_KEY}&units=metric&lang=es",

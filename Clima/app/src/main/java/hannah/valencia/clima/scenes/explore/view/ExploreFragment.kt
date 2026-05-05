@@ -35,9 +35,9 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
         binding.recyclerLocations.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerLocations.adapter = adapter
 
-        // 2. Configurar el clic (SOLO ESTE, borra los de findViewById)
+        // 2. Configurar el clic
         binding.btnAddLocation.setOnClickListener {
-            // Mantenemos el pequeño retraso que nos dio la victoria
+            // Mantenemos el  retraso
             it.postDelayed({
                 val builder = androidx.appcompat.app.AlertDialog.Builder(requireContext())
                 val inflater = requireActivity().layoutInflater
@@ -68,22 +68,4 @@ class ExploreFragment : Fragment(R.layout.fragment_explore) {
         }
     }
 
-    private fun showAddLocationDialog() {
-        // Usamos el diálogo de emergencia para descartar errores de XML
-        val et = EditText(requireContext())
-        et.hint = "Nombre de la ciudad"
-
-        AlertDialog.Builder(requireContext())
-            .setTitle("Agregar ubicación")
-            .setView(et)
-            .setPositiveButton("Agregar") { _, _ ->
-                val cityName = et.text.toString().trim()
-                if (cityName.isNotEmpty()) {
-                    viewModel.addLocation(cityName)
-                }
-            }
-            .setNegativeButton("Cancelar", null)
-            .create()
-            .show()
-    }
 }

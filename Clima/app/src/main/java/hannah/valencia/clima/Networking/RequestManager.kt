@@ -32,7 +32,8 @@ class RequestManager(var context: Context) {
             Log.i(TAG, "BODY: ${target.parameters}")
 
             val queue = Volley.newRequestQueue(this.context)
-            val request = object: JsonObjectRequest(target.method.rawValue, target.url, target.parameters, Response.Listener { response ->
+            val request = object: JsonObjectRequest(target.method.rawValue, target.url, target.parameters,
+                Response.Listener { response ->
                 try {
                     Log.i(TAG, "JSON RESPONSE: $response")
                     requestListener.onResponse(response.toString())
